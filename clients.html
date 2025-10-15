@@ -1,0 +1,65 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clients — Freelance Invoice App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html" class="nav-link">Dashboard</a>
+    <a href="clients.html" class="nav-link">Clients</a>
+    <a href="invoices.html" class="nav-link">Invoices</a>
+  </nav>
+
+  <main class="container">
+    <h1>Clients</h1>
+
+    <form id="client-form" class="card form-card" novalidate>
+      <input type="hidden" id="client-id">
+
+      <label>
+        Name *
+        <input id="client-name" name="name" type="text" required placeholder="Full name">
+      </label>
+
+      <label>
+        Email *
+        <input id="client-email" name="email" type="email" required placeholder="email@example.com">
+      </label>
+
+      <label>
+        Company
+        <input id="client-company" name="company" type="text" placeholder="Company (optional)">
+      </label>
+
+      <label>
+        Notes
+        <textarea id="client-notes" name="notes" rows="3" placeholder="Optional notes"></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit">Save Client</button>
+        <button type="button" id="clear-form">Clear</button>
+        <button type="button" id="export-clients">Export CSV</button>
+      </div>
+    </form>
+
+    <hr>
+
+    <div class="card">
+      <h2>All Clients</h2>
+      <input id="search-clients" placeholder="Search by name, email, or company" />
+      <table id="clients-table" aria-describedby="client-list">
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Company</th><th>Notes</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="no-clients" class="muted" hidden>No clients yet. Add one using the form above.</p>
+    </div>
+  </main>
+
+  <script type="module" src="js/clients.js"></script>
+</body>
+</html>

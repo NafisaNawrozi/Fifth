@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invoices — Freelance Invoice App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html" class="nav-link">Dashboard</a>
+    <a href="clients.html" class="nav-link">Clients</a>
+    <a href="invoices.html" class="nav-link">Invoices</a>
+  </nav>
+
+  <main class="container">
+    <h1>Invoices</h1>
+
+    <form id="invoice-form" class="card form-card" novalidate>
+      <input type="hidden" id="invoice-id">
+
+      <label>
+        Client *
+        <select id="invoice-client" required></select>
+      </label>
+
+      <label>
+        Service Title *
+        <input id="invoice-title" required placeholder="e.g. Website design">
+      </label>
+
+      <label>
+        Description
+        <textarea id="invoice-desc" rows="3" placeholder="Optional description"></textarea>
+      </label>
+
+      <label>
+        Amount (USD) *
+        <input id="invoice-amount" type="number" step="0.01" min="0" required placeholder="0.00">
+      </label>
+
+      <label>
+        Date *
+        <input id="invoice-date" type="date" required>
+      </label>
+
+      <label class="checkbox">
+        <input id="invoice-paid" type="checkbox"> Paid
+      </label>
+
+      <div class="form-actions">
+        <button type="submit">Save Invoice</button>
+        <button type="button" id="clear-invoice">Clear</button>
+        <button type="button" id="export-invoices">Export CSV</button>
+      </div>
+    </form>
+
+    <hr>
+
+    <div class="card">
+      <h2>All Invoices</h2>
+      <input id="search-invoices" placeholder="Search by client, title, or date" />
+      <table id="invoices-table">
+        <thead>
+          <tr><th>#</th><th>Client</th><th>Title</th><th>Amount</th><th>Date</th><th>Paid</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="no-invoices" class="muted" hidden>No invoices yet. Create one using the form above.</p>
+    </div>
+  </main>
+
+  <script type="module" src="js/invoices.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Freelance Invoice App — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html" class="nav-link">Dashboard</a>
+    <a href="clients.html" class="nav-link">Clients</a>
+    <a href="invoices.html" class="nav-link">Invoices</a>
+  </nav>
+
+  <main class="container">
+    <h1>Dashboard</h1>
+
+    <section class="cards" aria-label="summary cards">
+      <div class="card" id="card-clients">Clients<br><span class="big" id="total-clients">0</span></div>
+      <div class="card" id="card-invoices">Invoices<br><span class="big" id="total-invoices">0</span></div>
+      <div class="card" id="card-total-value">Total Value<br><span class="big" id="total-value">$0.00</span></div>
+      <div class="card" id="card-paid">Paid<br><span class="big" id="count-paid">0</span></div>
+      <div class="card" id="card-unpaid">Unpaid<br><span class="big" id="count-unpaid">0</span></div>
+    </section>
+
+    <section class="quote-card" aria-live="polite">
+      <h2>Motivational Quote</h2>
+      <blockquote id="quote-text">Loading quote...</blockquote>
+      <div id="quote-author" class="quote-author"></div>
+      <div class="quote-actions">
+        <button id="new-quote" type="button">New Quote</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
